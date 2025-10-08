@@ -1,0 +1,60 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <title>Slots Nomeados</title>
+  <script src="https://unpkg.com/vue@3"></script>
+  <style>
+    .card {
+      border: 1px solid #ccc;
+      border-radius: 8px;
+      padding: 16px;
+      width: 320px;
+      margin: 20px auto;
+      background-color: #fefefe;
+      box-shadow: 2px 2px 6px rgba(0,0,0,0.1);
+      font-family: sans-serif;
+    }
+    .card h2 {
+      margin-top: 0;
+      color: #2c3e50;
+    }
+    .card p {
+      margin-bottom: 0;
+    }
+  </style>
+</head>
+<body>
+  <div id="app">
+    <!-- Componente com slots nomeados -->
+    <card-component>
+      <template v-slot:titulo>
+        <h2>Vue.js com Slots</h2>
+      </template>
+
+      <template v-slot:conteudo>
+        <p>Você está usando múltiplos slots nomeados com sucesso!</p>
+      </template>
+    </card-component>
+  </div>
+
+  <script>
+    const CardComponent = {
+      template: `
+        <div class="card">
+          <header>
+            <slot name="titulo"></slot>
+          </header>
+          <main>
+            <slot name="conteudo"></slot>
+          </main>
+        </div>
+      `
+    };
+
+    const app = Vue.createApp({});
+    app.component('card-component', CardComponent);
+    app.mount('#app');
+  </script>
+</body>
+</html>
